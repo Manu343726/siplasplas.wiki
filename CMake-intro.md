@@ -2,9 +2,9 @@
 
 ## CMake scripting language syntax
 
-Check [this tutorial](https://cmake.org/Wiki/CMake/Language_Syntax "wikilink")
+Check [this tutorial](https://cmake.org/Wiki/CMake/Language_Syntax)
 
-Key concepts:
+### Key concepts:
 
  - CMake processes strings/variables first splitting them using space as delimiter, performing variable substitution, and finally storing the result expressions as a list. So **always quote strings if you want to pass/evaluate/write/whatever one value only**. For example:
 
