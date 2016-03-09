@@ -4,12 +4,36 @@ But as the documentation says, `PRE_BUILD` build events are only supported by Vi
 
 ### The workaround
 
-It's simple: Create a dummy custom target, make your target depend on it (so *it should be run before your target**), and then attach a POST_BUILD custom command with your pre-build task to the dummy target. Like this:
+It's simple: Create a dummy custom target, make your target depend on it (so **it should be run before your target**), and then attach a POST_BUILD custom command with your pre-build task to the dummy target. Like this:
 
 ``` cmake
 add_custom_target(dummy_prebuild_target)         # Create dummy target that does nothing
 add_dependencies(MyTarget dummy_prebuild_target) # Make your target depend on it
+
 add_custom_command(TARGET dummy_prebuild_target POST_BUILD # Add your command
     COMMAND ...
 )
+```
+
+This trick is used by several scripts along the library. For example, the reflection engine uses a pre-build command to run the reflection parser before compiling targets using the engine.
+
+Could it be generalized into a function? Let's see:
+
+``` cmake
+function(add_prebuild_command)
+    cmake_parse_arguments(PREBUILD_COMMAND
+        ""
+        "TARGET"
+        ""
+        ${ARGN}
+    )
+
+    if(NOT PREBUILD_COMMAND_TARGET)
+        message(FATAL_ERROR "No target given")
+    endif()
+    
+    add_custom_target(${PREBUILD_COMMAND_TARGET}_prebuild)
+    add_dependencies(${PREBUILD_COMMAND_TARGET} ${PREBUILD_COMMAND_TARGET}_prebuild)
+    add_custom_command(TARGET ${PREBUILD_COMMAND_TARGET}_prebuild ${${PREBUILD_COMMAND}_UNPARSED_ARGUMENTS})
+endfunction()
 ```
