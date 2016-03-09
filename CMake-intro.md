@@ -1,8 +1,6 @@
-## CMake intro
-
 *Adapted from [By Tech](http://www.by.com.es/) internal development wiki. Thank God we have pandoc so translating from mediawiki was not a pain in the ass...*
 
-### CMake scripting language syntax
+## CMake scripting language syntax
 
 Check [this tutorial](https://cmake.org/Wiki/CMake/Language_Syntax "wikilink")
 
@@ -28,7 +26,7 @@ list(APPEND command_args --one-more-arg other) # Play with your args using CMake
 string(REGEX REPLACE ";" " " command_args "${command_args}")
 ```
 
-### Targets
+## Targets
 
 CMake buildsystem could be seen as a high-level tool to generate compilation targets for platform-specific buildsystems. On linux, it generates makefile targets using the `Unix Makefiles` generator.
 
@@ -75,7 +73,9 @@ The siplasplas project contains a `cmake/deftargets.cmake` file that defines mac
 
 **Tip:** `add_siplasplas_xxx()` macros log a "-- SIPLASPLAS <TARGET TYPE> 'TARGET NAME'" line when configuring the project by default. You can run project configuration with the `SIPLASPLAS_VERBOSE_CONFIG` option enabled so additional information (sources, dependencies, etc) per target is prompted.
 
-### Examples
+## Examples
+
+### Library targets
 
 Here's an example of a CMakeLists.txt file of the usual siplasplas library:
 
@@ -98,6 +98,8 @@ siplasplas libraries, applications, tests, etc are not considered projects, so *
 
 ***About Boost:*** *Boost setup is nothing but trivial. siplaplas depends on a set of cmake scripts [I wrote for biicode](https://isocpp.org/blog/2015/02/boost-libraries-are-now-supported-in-biicode) (Actually [my own fork](https://github.com/Manu343726/boost)) that handle the download, bootstrap, and build of the required boost components. My fork also adds support for automatic binary component dependency management, so you don't have to remember the dependencies and order of the different binary components, the script handles it automatically. The script also defines a set of `Boost_[component]_TARGET` targets that you can simply link against to do all the setup.*
 
+### Executable targets
+
 This is an executable target, such as a library example:
 
 ``` cmake
@@ -117,7 +119,9 @@ BOOST_COMPONENTS
 
 siplasplas-executable target depends on multiple Boost components (See note bellow) and also depends on another siplasplas libraries. Note you can set the scope of that dependencies (See "Dependency visibility" above). PUBLIC is used by default.
 
-Finally, a unit tests target for the please-lets-go-back-to-qmake library above:
+### Unit tests
+
+A unit tests target for the please-lets-go-back-to-qmake library above:
 
 ``` cmake
 add_siplasplas_unit_test(please-lets-go-back-to-qmake-tests
@@ -129,6 +133,6 @@ DEFAULT_TEST_MAIN
 )
 ```
 
-Unit tests targets are named as <library-to-test>-tests, and implicitly have a GMock framework dependency. When the default gmock main is enough, you can set the DEFAULT_TEST_MAIN option accordingly. Else put your own main.cpp file as part of SOURCES.
+Unit tests targets are named as <library-to-test>-tests, and implicitly have a GMock framework dependency. When the default gmock main is enough, you can set the DEFAULT_TEST_MAIN option accordingly. Else put your own main.cpp file as part of SOURCES. Unit tests targets are just a special case of executable targets, with testing dependencies in mind.
 
 Unit tests targets are implicitly added to a run-all-tests target, so all project tests can be run by invoking one command only. Set the EXCLUDE_FROM_RUN_ALL macro option if you don't want your test to be added there.
