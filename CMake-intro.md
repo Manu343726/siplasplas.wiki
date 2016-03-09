@@ -2,7 +2,7 @@
 
 ## CMake scripting language syntax
 
-Check [this tutorial](https://cmake.org/Wiki/CMake/Language_Syntax)
+Check [this tutorial](https://cmake.org/Wiki/CMake/Language_Syntax).
 
 ### Key concepts:
 
