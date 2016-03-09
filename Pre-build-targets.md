@@ -7,10 +7,14 @@ But as the documentation says, `PRE_BUILD` build events are only supported by Vi
 It's simple: Create a dummy custom target, make your target depend on it (so **it should be run before your target**), and then attach a POST_BUILD custom command with your pre-build task to the dummy target. Like this:
 
 ``` cmake
-add_custom_target(dummy_prebuild_target)         # Create dummy target that does nothing
-add_dependencies(MyTarget dummy_prebuild_target) # Make your target depend on it
+# Create dummy target that does nothing
+add_custom_target(dummy_prebuild_target)
+# Make your target depend on it
+add_dependencies(MyTarget dummy_prebuild_target)
 
-add_custom_command(TARGET dummy_prebuild_target POST_BUILD # Add your command
+# Add your command
+add_custom_command(
+    TARGET dummy_prebuild_target POST_BUILD
     COMMAND ...
 )
 ```
@@ -33,7 +37,13 @@ function(add_prebuild_command)
     endif()
     
     add_custom_target(${PREBUILD_COMMAND_TARGET}_prebuild)
-    add_dependencies(${PREBUILD_COMMAND_TARGET} ${PREBUILD_COMMAND_TARGET}_prebuild)
-    add_custom_command(TARGET ${PREBUILD_COMMAND_TARGET}_prebuild ${${PREBUILD_COMMAND}_UNPARSED_ARGUMENTS})
+    add_dependencies(
+        ${PREBUILD_COMMAND_TARGET} 
+        ${PREBUILD_COMMAND_TARGET}_prebuild
+    )
+    add_custom_command(
+        TARGET ${PREBUILD_COMMAND_TARGET}_prebuild 
+        ${PREBUILD_COMMAND_UNPARSED_ARGUMENTS}
+    )
 endfunction()
 ```
