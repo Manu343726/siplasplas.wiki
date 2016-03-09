@@ -69,11 +69,13 @@ The siplasplas project contains a `cmake/deftargets.cmake` file that defines mac
 
  - **`add_siplasplas_library`**`(<name> [STATIC|DYNAMIC] SOURCES <list of sources> INCLUDE_DIRS <list of include dirs> DEPENDS <list of dependencies> BOOST_COMPONENTS <list of Boost components being used> LINK_LIBS <list of extra libs to link with>)`: Defines a library target named `<name>` given a set of `SOURCES`, `INCLUDE_DIRS`, Boost components (coroutine, log, etc), dependencies (Other project libs). Boost version is 1.60.0 by default.
 
- - **`add_siplasplas_executable`**`(<name> [STATIC|DYNAMIC] SOURCES <list of sources> INCLUDE_DIRS <list of include dirs> DEPENDS <list of dependencies> BOOST_COMPONENTS <list of Boost components being used> LINK_LIBS <list of extra libs to link with>)`: Same as `add_wmip_library()`, but defines an executable.
+ - **`add_siplasplas_executable`**`(<name> [STATIC|DYNAMIC] SOURCES <list of sources> INCLUDE_DIRS <list of include dirs> DEPENDS <list of dependencies> BOOST_COMPONENTS <list of Boost components being used> LINK_LIBS <list of extra libs to link with>)`: Same as `add_siplasplas_library()`, but defines an executable.
 
- - **`add_wmip_test`**`(<name> [STATIC|DYNAMIC] SOURCES <list of sources> INCLUDE_DIRS <list of include dirs> DEPENDS <list of dependencies> BOOST_COMPONENTS <list of Boost components being used> LINK_LIBS <list of extra libs to link with>)`: Defines a unit test executable target. gmock and gtest dependencies are added automatically to this targets. Also there's an extra option `DEFAULT_TEST_MAIN` to use the default gmock main if no custom main is needed. Unit test targets also define a target `run_[name of target]` to run the test automatically, also a global `run-all-tests` target to run all siplasplas tests.
+ - **`add_siplasplas_test`**`(<name> [STATIC|DYNAMIC] SOURCES <list of sources> INCLUDE_DIRS <list of include dirs> DEPENDS <list of dependencies> BOOST_COMPONENTS <list of Boost components being used> LINK_LIBS <list of extra libs to link with>)`: Defines a unit test executable target. gmock and gtest dependencies are added automatically to this targets. Also there's an extra option `DEFAULT_TEST_MAIN` to use the default gmock main if no custom main is needed. Unit test targets also define a target `run_[name of target]` to run the test automatically, also a global `run-all-tests` target to run all siplasplas tests.
 
 **Tip:** `add_siplasplas_xxx()` macros log a "-- SIPLASPLAS <TARGET TYPE> 'TARGET NAME'" line when configuring the project by default. You can run project configuration with the `SIPLASPLAS_VERBOSE_CONFIG` option enabled so additional information (sources, dependencies, etc) per target is prompted.
+
+### Examples
 
 Here's an example of a CMakeLists.txt file of the usual siplasplas library:
 
@@ -82,13 +84,13 @@ add_siplasplas_library(please-lets-go-back-to-qmake
 SOURCES
     qmakerulz.cpp
 DEPENDS
-    base
-QT_LIBS
-    Core
+    siplasplas-utility
+BOOST_COMPONENTS
+    coroutine
 )
 ```
 
-In the example above the library has one source file qmakerulz.cpp. It depends on the Qt Core module and the base wmip library. **No invocations to find_package(Boost <module>) are needed** (See note about boost bellow), these are handled internally by the macro.
+In the example above the library has one source file qmakerulz.cpp. It depends on the Boost.Coroutine library and the base siplasplas utility library. **No invocations to find_package(Boost <component>) are needed** (See note about boost bellow), these are handled internally by the macro.
 
 Note that **no header files are added to the target as sources**. The macro implicitly adds the current include directory to the interface include directories of the target. This is usually well handled by most IDEs, your headers will be still shown in the IDE GUI. For consistency, **please do not add headers to the targets**.
 
