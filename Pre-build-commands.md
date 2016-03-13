@@ -42,8 +42,17 @@ function(add_prebuild_command)
         ${PREBUILD_COMMAND_TARGET}_prebuild
     )
     add_custom_command(
-        TARGET ${PREBUILD_COMMAND_TARGET}_prebuild 
+        TARGET ${PREBUILD_COMMAND_TARGET}_prebuild POST_BUILD
         ${PREBUILD_COMMAND_UNPARSED_ARGUMENTS}
     )
 endfunction()
+```
+
+Use it as follows (Note it has the same interface as `add_cuistom_command()`:
+
+``` cmake
+add_prebuild_command(TARGET MyTarget
+    COMMAND ...
+    COMMENT "Running my custom pre-build command"
+)
 ```
