@@ -48,7 +48,7 @@ function(add_prebuild_command)
 endfunction()
 ```
 
-Use it as follows (Note it has the same interface as `add_cuistom_command()`:
+Use it as follows (Note it has the same interface as `add_custom_command()`:
 
 ``` cmake
 add_prebuild_command(TARGET MyTarget
